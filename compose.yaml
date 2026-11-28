@@ -18,6 +18,8 @@ x-python: &python
 services:
   postgres:
     image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_DB: recycling
       POSTGRES_USER: recycling
@@ -45,11 +47,20 @@ services:
 
   simulator:
     <<: *python
-    profiles: ["workers"]
+    command: ["python", "simulator.py"]
+    depends_on:
+      consumer:
+        condition: service_healthy
 
   consumer:
     <<: *python
-    profiles: ["workers"]
+    command: ["python", "consumer.py"]
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/mqtt-subscribed"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
 
   dashboard:
     <<: *python
