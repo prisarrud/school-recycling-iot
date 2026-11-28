@@ -117,24 +117,50 @@ def show_dashboard():
                 st.caption(FORECAST_LABELS[forecast.status])
 
     show_recommendation(forecasts)
+
     st.subheader("Histórico recente")
-    st.line_chart(
+
+    st.vega_lite_chart(
         [
             {
-                "Horário simulado (UTC)": row["measured_at"].astimezone(timezone.utc).isoformat(),
-                "Ocupação (%)": float(row["fill_level"]),
-                "Material": MATERIALS[row["collector_id"]],
+                "measured_at": row["measured_at"].astimezone(timezone.utc).isoformat(),
+                "fill_level": float(row["fill_level"]),
+                "material": MATERIALS[row["collector_id"]],
             }
             for row in history
         ],
-        x="Horário simulado (UTC)",
-        y="Ocupação (%)",
-        color="Material",
-        height=300,
+        {
+            "height": 260,
+            "mark": {"type": "line", "point": True},
+            "encoding": {
+                "x": {
+                    "field": "measured_at",
+                    "type": "temporal",
+                    "title": "Horário simulado (UTC)",
+                    "scale": {"type": "utc"},
+                    "axis": {"format": "%H:%M"},
+                },
+                "y": {
+                    "field": "fill_level",
+                    "type": "quantitative",
+                    "title": "Ocupação (%)",
+                    "scale": {"domain": [0, 100]},
+                },
+                "color": {
+                    "field": "material",
+                    "type": "nominal",
+                    "title": "Material",
+                    "legend": {"orient": "top"},
+                },
+            },
+        },
+        use_container_width=True,
     )
 
 st.set_page_config(page_title="Coleta seletiva inteligente", layout="wide")
+
 st.title("Coleta seletiva inteligente em escolas públicas")
+
 st.caption("Leituras e horários simulados. As previsões são exibidas em minutos simulados.")
 
 show_dashboard()
