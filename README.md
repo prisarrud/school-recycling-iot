@@ -16,3 +16,4 @@ Open the [Streamlit dashboard](http://localhost:8501).
 
 - `make logs` follows the service logs.
 - `make down` stops the services and preserves the database.
+- `make evaluate` compares the two collection strategies in three simulated scenarios.

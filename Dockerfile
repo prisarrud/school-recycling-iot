@@ -6,5 +6,5 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY dashboard.py forecast.py simulator.py consumer.py telemetry.py ./
+COPY dashboard.py evaluate.py forecast.py simulator.py consumer.py telemetry.py ./
 COPY db/telemetry.sql ./db/telemetry.sql

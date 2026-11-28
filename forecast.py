@@ -56,3 +56,16 @@ def forecast_fill(
         return FillForecast(current_level, rate, None, "decreasing")
 
     return FillForecast(current_level, rate, (100 - current_level) / rate, "forecast")
+
+def collection_priority(forecast: FillForecast) -> tuple[int, float, float]:
+    """Sort full bins first, then by forecast time, then by current fill level."""
+    if forecast.level is None:
+        return (3, 0.0, 0.0)
+
+    if forecast.status == "full":
+        return (0, 0.0, -forecast.level)
+
+    if forecast.minutes_to_full is not None:
+        return (1, forecast.minutes_to_full, -forecast.level)
+
+    return (2, 0.0, -forecast.level)

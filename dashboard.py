@@ -4,7 +4,8 @@ import psycopg
 import streamlit as st
 from psycopg.rows import dict_row
 
-from forecast import forecast_fill
+from forecast import collection_priority, forecast_fill
+from telemetry import COLLECTORS
 
 MATERIALS = {"papel": "Papel", "plastico": "Plástico", "metal": "Metal"}
 
@@ -61,22 +62,17 @@ def forecast_collector(history):
 def format_number(value):
     return f"{value:.1f}".replace(".", ",")
 
-def priority(item):
-    _, forecast = item
-    minutes = forecast.minutes_to_full
-    if forecast.status == "full":
-        return (0, 0.0, -forecast.level)
-    if minutes is not None:
-        return (1, minutes, -forecast.level)
-    return (2, 0.0, -forecast.level)
-
 def show_recommendation(forecasts):
     st.subheader("Ordem recomendada de coleta")
-    ordered = sorted(forecasts.items(), key=priority)
-    for position, (collector, _) in enumerate(ordered, start=1):
+    ordered = sorted(
+        (collector for collector in COLLECTORS if collector in forecasts),
+        key=lambda collector: collection_priority(forecasts[collector]),
+    )
+    for position, collector in enumerate(ordered, start=1):
         st.markdown(f"{position}\\. {MATERIALS[collector]}")
 
-    collector, first = ordered[0]
+    collector = ordered[0]
+    first = forecasts[collector]
     material = MATERIALS[collector]
     if first.status == "full":
         reason = f"{material} está cheio."
