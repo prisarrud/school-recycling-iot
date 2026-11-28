@@ -1,0 +1,66 @@
+x-python: &python
+  image: school-recycling-iot-python:local
+  build: .
+  environment:
+    PGHOST: postgres
+    PGPORT: "5432"
+    PGDATABASE: recycling
+    PGUSER: recycling
+    PGPASSWORD: recycling
+    MQTT_HOST: mosquitto
+    MQTT_PORT: "1883"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    mosquitto:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: recycling
+      POSTGRES_USER: recycling
+      POSTGRES_PASSWORD: recycling
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-t", "healthcheck", "-m", "ok", "-q", "1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  simulator:
+    <<: *python
+    profiles: ["workers"]
+
+  consumer:
+    <<: *python
+    profiles: ["workers"]
+
+  dashboard:
+    <<: *python
+    command: ["streamlit", "run", "dashboard.py", "--server.address=0.0.0.0", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:
