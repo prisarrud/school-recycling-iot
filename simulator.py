@@ -10,7 +10,7 @@ from telemetry import COLLECTORS, MQTT_HOST, MQTT_PORT, TOPIC_PREFIX
 
 START = datetime(2026, 11, 27, 9, 40, tzinfo=timezone(timedelta(hours=-3)))
 
-SIMULATED_MINUTES_PER_SECOND = 1
+SIMULATED_MINUTES_PER_SECOND = 2
 
 SCENARIO = (
     (0, (70, 20, 25)),

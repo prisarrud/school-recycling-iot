@@ -4,13 +4,7 @@ School staff have limited time to check recycling bins. A bin that fills quickly
 
 ## Architecture
 
-```text
-Python simulator → Mosquitto (MQTT) → Python consumer
-                                            ↓
-                                        PostgreSQL
-                                            ↓
-                              Streamlit dashboard + fill forecast
-```
+![Architecture diagram showing the Python simulator, Mosquitto, Python consumer, PostgreSQL, and Streamlit dashboard](docs/diagrama-arquitetura.svg)
 
 The simulator publishes timestamped readings over MQTT. The consumer validates messages and stores them in PostgreSQL, deduplicating by reading ID. The dashboard uses up to three readings from the current fill cycle to estimate the time until each bin reaches 100%. It ranks full bins first, then bins with the shortest forecast time. If no forecast is available, it uses the highest current fill level. The standalone evaluation reuses the same forecast and priority rules.
 
@@ -32,6 +26,11 @@ Open the Portuguese-language dashboard at [http://localhost:8501](http://localho
 | `make down` | Stop the services and preserve the PostgreSQL volume. |
 
 ## Replay the demo
+
+![Streamlit dashboard showing plastic ranked first despite being less full than paper](docs/painel-demonstracao.png)
+
+The demo advances two simulated minutes per real second. New readings arrive
+about every five seconds, and the sequence takes about 35 seconds.
 
 1. Leave the dashboard open and run `docker compose restart simulator`. Each replay has its own run ID, and the dashboard selects the latest run.
 2. Watch plastic move ahead of paper in the collection order. Plastic is **64%** full and paper is **80%** full, but plastic is predicted to fill first.

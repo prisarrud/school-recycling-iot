@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 112" width="1050" height="112" role="img" aria-labelledby="title">
+<title id="title">Fluxo da geração das leituras à recomendação de coleta</title>
+<rect width="1050" height="112" fill="#fff"/>
+<rect x="10" y="22" width="190" height="68" rx="9" fill="#e8f4f0" stroke="#80aaa4"/>
+<text x="105" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#172727">Simulador</text>
+<text x="105" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#172727">leituras virtuais</text>
+<path d="M203 56 H217 M212 52 L217 56 L212 60" fill="none" stroke="#176b62" stroke-width="2"/>
+<rect x="220" y="22" width="190" height="68" rx="9" fill="#e8f4f0" stroke="#80aaa4"/>
+<text x="315" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#172727">Mosquitto</text>
+<text x="315" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#172727">broker MQTT</text>
+<path d="M413 56 H427 M422 52 L427 56 L422 60" fill="none" stroke="#176b62" stroke-width="2"/>
+<rect x="430" y="22" width="190" height="68" rx="9" fill="#e8f4f0" stroke="#80aaa4"/>
+<text x="525" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#172727">Consumidor</text>
+<text x="525" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#172727">validação</text>
+<path d="M623 56 H637 M632 52 L637 56 L632 60" fill="none" stroke="#176b62" stroke-width="2"/>
+<rect x="640" y="22" width="190" height="68" rx="9" fill="#e8f4f0" stroke="#80aaa4"/>
+<text x="735" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#172727">PostgreSQL</text>
+<text x="735" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#172727">histórico</text>
+<path d="M833 56 H847 M842 52 L847 56 L842 60" fill="none" stroke="#176b62" stroke-width="2"/>
+<rect x="850" y="22" width="190" height="68" rx="9" fill="#e8f4f0" stroke="#80aaa4"/>
+<text x="945" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#172727">Streamlit</text>
+<text x="945" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#172727">previsão e ordem</text>
+</svg>
